@@ -1,6 +1,6 @@
 # Changelog
 
-## TBA
+## 0.6 - 2026-12-08
 
 * AI assistants using the Webdados MCP Connector can move conversations out of an archived mailbox, as people can in FreeScout
 
