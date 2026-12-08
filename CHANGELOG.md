@@ -1,5 +1,9 @@
 # Changelog
 
+## TBA
+
+* AI assistants using the Webdados MCP Connector can move conversations out of an archived mailbox, as people can in FreeScout
+
 ## 0.5 - 2026-11-23
 
 * Fixed notes not being saved on a mailbox with sending turned off

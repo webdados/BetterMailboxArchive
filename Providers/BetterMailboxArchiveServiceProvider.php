@@ -1648,7 +1648,10 @@ class BetterMailboxArchiveServiceProvider extends ServiceProvider
     /**
      * Webdados MCP Connector: archived mailboxes are read only, and nothing is
      * sent from a mailbox with sending turned off. Notes stay allowed on a
-     * mailbox with sending off: they are never emailed.
+     * mailbox with sending off: they are never emailed. Moving a conversation
+     * out of an archived mailbox stays allowed, as in FreeScout (see
+     * BLOCKED_ARCHIVED_ACTIONS); moving one in is not, because the Move list
+     * leaves archived mailboxes out.
      *
      * @param true|string|false      $allowed
      * @param string                 $operation
@@ -1667,7 +1670,11 @@ class BetterMailboxArchiveServiceProvider extends ServiceProvider
         }
 
         if ($mailbox->isArchived()) {
-            return __('This mailbox is archived and read only.');
+            $moving_out = $operation === 'move_conversation' && $conversation
+                && (int) $conversation->mailbox_id === (int) $mailbox->id;
+            if (!$moving_out) {
+                return __('This mailbox is archived and read only.');
+            }
         }
 
         // Uncached, as in filterAutoReply(): a long-running worker must see a
